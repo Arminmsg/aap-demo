@@ -1,0 +1,8 @@
+---
+- name: Secret Demo
+  hosts: all
+  gather_facts: false
+  tasks:
+    - name: Display the injected secret
+      ansible.builtin.debug:
+        msg: "The secret injected by the Secret Manager Credential is: {{ my_demo_secret }}"
