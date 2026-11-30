@@ -2,6 +2,7 @@
 - name: Secret Demo
   hosts: all
   gather_facts: false
+  no_log: true
   tasks:
     - name: Display the injected secret
       ansible.builtin.debug:
