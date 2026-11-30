@@ -10,4 +10,4 @@
       no_log: true
     - name: Display the injected secret
       ansible.builtin.debug:
-        msg: "The secret injected by the Secret Manager Credential is 2: {{ masked_secret }}"
+        msg: "The secret injected by the Secret Manager Credential is: {{ masked_secret }}"
