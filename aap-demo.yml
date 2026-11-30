@@ -3,6 +3,11 @@
   hosts: all
   gather_facts: false
   tasks:
+    - name: Capture secret and generate masked version
+      ansible.builtin.set_fact:
+        active_secret: "{{ my_demo_secret }}"
+        masked_secret: "{{ '********' if (my_demo_secret | length > 0) else 'MISSING' }}"
+      no_log: true
     - name: Display the injected secret
       ansible.builtin.debug:
         msg: "The secret injected by the Secret Manager Credential is 2: {{ my_demo_secret }}"
